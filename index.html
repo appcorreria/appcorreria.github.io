@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CorrerIA: veja quanto rende o seu tempo nas entregas</title>
+<meta name="description" content="App Android grátis para entregadores do iFood. Mostra quanto a loja costuma fazer você esperar, quanto a oferta rende por hora e o que sobra depois do combustível.">
+<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="CorrerIA: veja quanto rende o seu tempo">
+<meta property="og:description" content="App Android grátis para entregadores. Espera de cada loja, ganho por hora e controle do seu dia, antes e depois de aceitar.">
+<meta property="og:url" content="https://appcorreria.github.io/">
+<meta property="og:image" content="https://appcorreria.github.io/compartilhar.png">
+<link rel="canonical" href="https://appcorreria.github.io/">
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="estilo.css">
+<script src="site.js" defer></script>
+</head>
+<body class="inicio">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo">
+<div class="largura">
+<a class="marca" href="#conteudo"><img src="icone.png" width="36" height="36" alt="">CorrerIA</a>
+<nav aria-label="Seções da página">
+<a href="#rota">O que ele faz</a>
+<a href="#estilos">Visual</a>
+<a href="#privacidade">Privacidade</a>
+<a href="#duvidas">Dúvidas</a>
+</nav>
+<a class="botao menor" href="https://github.com/correria-app-br/correria/releases/latest/download/correria.apk">Baixar<span class="so-largo"> o app</span></a>
+</div>
+</header>
+
+<main id="conteudo">
+
+<section class="abertura largura">
+<div class="promessa">
+<h1>Veja quanto rende o&nbsp;seu&nbsp;tempo.</h1>
+<p class="chamada">Antes de você aceitar uma oferta no iFood, o CorrerIA mostra quanto aquela loja costuma fazer você esperar e quanto a rota rende por hora. Para otimizar suas coletas, buscar mais lucro e ter o controle do seu corre.</p>
+<a class="botao" href="https://github.com/correria-app-br/correria/releases/latest/download/correria.apk">Baixar para Android</a>
+<p class="ficha">Grátis e sem anúncios. Android 8.0 ou mais novo, cerca de 2,5&nbsp;MB.</p>
+</div>
+
+<div class="teste" id="teste">
+<div class="palco">
+<div class="janelinha" id="janelinha" data-cor="verde">
+<strong class="j-nome">CorrerIA</strong>
+<strong class="j-valor" id="j-valor">R$&nbsp;2,40/km</strong>
+<span id="j-liquido">Líquido: R$&nbsp;2,20/km depois do combustível</span>
+<span id="j-espera">Espera nessa loja: 5 min</span>
+<span>(média geral da loja, últimas 5)</span>
+<span id="j-hora">R$&nbsp;36,00/h previsto · R$&nbsp;28,80/h com a espera</span>
+</div>
+</div>
+<div class="controles">
+<h2>A mesma oferta, outra espera</h2>
+<div class="comparar">
+<button type="button" data-espera="5" aria-pressed="true"><span>5 min de espera</span><b>R$&nbsp;28,80/h</b><span class="tempos" aria-hidden="true"><i class="t5"></i><i class="t20"></i></span></button>
+<button type="button" data-espera="25" aria-pressed="false"><span>25 min de espera</span><b>R$&nbsp;16,00/h</b><span class="tempos" aria-hidden="true"><i class="t25"></i><i class="t20"></i></span></button>
+</div>
+<p class="legenda"><i></i>Parado na loja <i></i>Em rota</p>
+<div class="controle">
+<label for="espera">Espera na loja</label><output for="espera" id="espera-lido">5 min</output>
+<input type="range" id="espera" min="0" max="60" step="1" value="5" aria-valuetext="5 min">
+</div>
+<div class="controle">
+<label for="tempo">Tempo da rota</label><output for="tempo" id="tempo-lido">20 min</output>
+<input type="range" id="tempo" min="5" max="60" step="1" value="20" aria-valuetext="20 min">
+</div>
+<div class="controle">
+<label for="valor">Valor da oferta</label><output for="valor" id="valor-lido">R$&nbsp;12,00</output>
+<input type="range" id="valor" min="500" max="4000" step="50" value="1200" aria-valuetext="R$&nbsp;12,00">
+</div>
+<p class="resposta" id="resposta" role="status">Com 5 min de espera, essa oferta rende R$&nbsp;28,80 por hora.</p>
+<details class="mais">
+<summary>Mudar km e meta</summary>
+<div class="controle">
+<label for="km">Distância total</label><output for="km" id="km-lido">5,0 km</output>
+<input type="range" id="km" min="10" max="200" step="1" value="50" aria-valuetext="5,0 km">
+</div>
+<div class="controle meta">
+<span id="meta-nome">Sua meta</span>
+<div class="passos" role="group" aria-labelledby="meta-nome">
+<button type="button" id="meta-menos" aria-label="Diminuir a meta por km">−</button>
+<output id="meta-lida">R$&nbsp;2,00/km</output>
+<button type="button" id="meta-mais" aria-label="Aumentar a meta por km">+</button>
+</div>
+</div>
+<p id="cor">Verde: paga a sua meta por km ou mais.</p>
+</details>
+<p class="nota">Oferta de exemplo, com combustível a R$&nbsp;0,20 por km. A janelinha do app faz esta mesma conta, com a espera média das suas coletas. A comparação entre 5 e 25 min é só deste site. A taxa de espera não entra na conta.</p>
+</div>
+</div>
+
+<dl class="ideias">
+<div><dt>Tempo</dt><dd>Saiba quais lojas prendem você e quais horários rendem mais.</dd></div>
+<div><dt>Ganho</dt><dd>Compare por hora e por km para buscar as rotas que deixam mais lucro.</dd></div>
+<div><dt>Controle</dt><dd>Metas e histórico no seu celular, sem anotar entrega à mão.</dd></div>
+</dl>
+</section>
+
+<section class="rota largura" id="rota">
+<h2>Seu tempo, da oferta ao fim da semana</h2>
+
+<ol class="paradas">
+<li>
+<div class="texto">
+<h3>Tocou a oferta</h3>
+<p>Veja quanto tempo aquela loja costuma levar e quanto a oferta rende por hora com a espera na conta. A média vem das suas próprias coletas ali.</p>
+</div>
+<div class="mostra">
+<div class="janelinha" data-cor="amarelo">
+<strong class="j-nome">CorrerIA · exemplo</strong>
+<strong class="j-valor">R$&nbsp;1,66/km</strong>
+<span>Líquido: R$&nbsp;1,46/km depois do combustível</span>
+<span>Espera nessa loja: 18 min</span>
+<span>(últimas 4, mesmo dia e horário)</span>
+<span>R$&nbsp;26,73/h previsto · R$&nbsp;14,70/h com a espera</span>
+</div>
+</div>
+</li>
+<li>
+<div class="texto">
+<h3>Chegou na loja</h3>
+<p>O cronômetro começa sozinho, numa bolinha que você arrasta para onde quiser. Depois de 15 minutos, ela também mostra uma estimativa da taxa de espera.</p>
+</div>
+<div class="mostra bolinha">
+<img src="icone.png" width="72" height="72" alt="" loading="lazy">
+<span>17:20</span>
+<span class="taxa">+R$&nbsp;0,45<br>R$&nbsp;0,15/min</span>
+</div>
+</li>
+<li>
+<div class="texto">
+<h3>Terminou a rota</h3>
+<p>O tempo de espera fica salvo com a loja, os horários, o valor e o km. Na próxima oferta dali, ele já entra na média.</p>
+</div>
+<div class="mostra">
+<div class="cartao lista">
+<div class="linha"><div><b>Pizzaria Exemplo</b><small>11:10 · espera 6 min</small></div><div class="direita"><b>R$&nbsp;12,50</b><small class="bom">R$&nbsp;2,60/km</small></div></div>
+<div class="linha"><div><b>Mercado Exemplo</b><small>11:50 · espera 18 min · 2 pedidos</small></div><div class="direita"><b>R$&nbsp;18,90</b><small class="bom">R$&nbsp;2,62/km</small></div></div>
+<div class="linha"><div><b>Lanchonete Exemplo</b><small>12:40 · espera 9 min</small></div><div class="direita"><b>R$&nbsp;9,80</b><small class="atencao">R$&nbsp;1,66/km</small></div></div>
+</div>
+</div>
+</li>
+<li>
+<div class="texto">
+<h3>Fechou o dia</h3>
+<p>Veja o que sobrou depois do combustível, quanto rendeu cada hora em rota e quanto tempo ficou nas lojas. A meta do dia mostra quanto falta.</p>
+</div>
+<div class="mostra">
+<div class="cartao">
+<small>Ganho do dia, exemplo</small>
+<b class="grande">R$&nbsp;41,65</b>
+<div class="barra"><i class="b42"></i></div>
+<b class="falta">Faltam R$&nbsp;58,35 para a meta de R$&nbsp;100,00</b>
+<div class="contas">
+<div class="linha"><span>Líquido</span><b>R$&nbsp;38,02</b></div>
+<div class="linha"><span>Por hora em rota</span><b>R$&nbsp;27,77</b></div>
+<div class="linha"><span>Espera nas lojas</span><b>33 min</b></div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<div class="texto">
+<h3>Planejou a semana</h3>
+<p>Com alguns dias de uso, o app mostra os horários e dias em que você ganhou mais por hora, para escolher melhor quando sair. Se quiser, o assistente avisa você.</p>
+</div>
+<div class="mostra">
+<div class="cartao horas">
+<small>Ganho por hora, exemplo</small>
+<div class="hora"><span>12h às 14h</span><b>R$&nbsp;18,65</b><div class="barra"><i class="b62 neutra"></i></div></div>
+<div class="hora"><span>18h às 20h</span><b>R$&nbsp;27,30</b><div class="barra"><i class="b91 neutra"></i></div></div>
+<div class="hora"><span>20h às 22h</span><b>R$&nbsp;30,10</b><div class="barra"><i class="b100"></i></div></div>
+</div>
+</div>
+</li>
+</ol>
+</section>
+
+<section class="faixa" id="estilos">
+<div class="largura estilos">
+<div>
+<h2>Do seu jeito, em três estilos</h2>
+<p class="intro">Toque num estilo e veja a tela mudar. No app, a troca fica em Ajustes, junto com as cores e os temas claro e escuro.</p>
+<fieldset class="escolha">
+<legend class="oculto">Estilo do app</legend>
+<label><input type="radio" name="estilo" value="retangular" checked><span><b>Retangular</b><small>Cantos retos e tudo em blocos</small></span></label>
+<label><input type="radio" name="estilo" value="arredondado"><span><b>Arredondado</b><small>Cantos curvos e o ganho em destaque</small></span></label>
+<label><input type="radio" name="estilo" value="limpo"><span><b>Limpo</b><small>Sem blocos, com linhas finas</small></span></label>
+</fieldset>
+</div>
+<div class="celular" id="celular" data-estilo="retangular" role="img" aria-label="Tela inicial do CorrerIA com dados de exemplo: ganho do dia, meta da semana e última entrega.">
+<div class="tela">
+<p class="ola">Boa tarde</p>
+<small>sexta-feira, 25 de dezembro</small>
+<div class="bloco destaque">
+<small>Ganho do dia</small>
+<b class="grande">R$&nbsp;41,65</b>
+<small>3 rotas · líquido R$&nbsp;38,02</small>
+<div class="barra"><i class="b42"></i></div>
+<b class="falta">Faltam R$&nbsp;58,35 para a meta de R$&nbsp;100,00</b>
+</div>
+<div class="bloco">
+<b>Meta da semana</b>
+<div class="barra"><i class="b22"></i></div>
+<small>R$&nbsp;131,65 de R$&nbsp;600,00. Faltam R$&nbsp;468,35.</small>
+</div>
+<div class="bloco">
+<small>Última entrega</small>
+<div class="linha"><div><b>Lanchonete Exemplo</b><small>12:40 · espera 9 min</small></div><div class="direita"><b>R$&nbsp;9,80</b><small class="atencao">R$&nbsp;1,66/km</small></div></div>
+</div>
+<span class="falso-botao">Anotar abastecimento</span>
+<div class="abas">
+<span class="ativa"><svg viewBox="0 0 24 24"><path d="M10,20v-6h4v6h5v-8h3L12,3 2,12h3v8z"/></svg>Início</span>
+<span><svg viewBox="0 0 24 24"><path d="M18,17H6v-2h12v2zM18,13H6v-2h12v2zM18,9H6V7h12v2zM3,22l1.5,-1.5L6,22l1.5,-1.5L9,22l1.5,-1.5L12,22l1.5,-1.5L15,22l1.5,-1.5L18,22l1.5,-1.5L21,22V2l-1.5,1.5L18,2l-1.5,1.5L15,2l-1.5,1.5L12,2l-1.5,1.5L9,2 7.5,3.5 6,2 4.5,3.5 3,2v20z"/></svg>Entregas</span>
+<span><svg viewBox="0 0 24 24"><path d="M3,17v2h6v-2H3zM3,5v2h10V5H3zM13,21v-2h8v-2h-8v-2h-2v6h2zM7,9v2H3v2h4v2h2V9H7zM21,13v-2H11v2h10zM15,9h2V7h4V5h-4V3h-2v6z"/></svg>Ajustes</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="largura confianca" id="privacidade">
+<h2>Ele só lê e mostra. Quem decide é você.</h2>
+<p class="intro">O CorrerIA nunca toca, aceita, rejeita ou confirma nada no seu lugar.</p>
+<div class="respostas">
+<div>
+<h3>O que ele lê</h3>
+<p>O texto das telas do iFood para Entregador. Para isso, ele precisa da permissão de acessibilidade do Android, que você liga e desliga quando quiser.</p>
+</div>
+<div>
+<h3>O que ele guarda</h3>
+<p>Loja, horários, valores, km e número de pedidos, no seu celular. Ele foi feito para não gravar nome, endereço, telefone, CPF nem código de cliente.</p>
+</div>
+<div>
+<h3>E a internet?</h3>
+<p>As contas e o histórico funcionam sem ela. O app usa a internet quando você toca em atualizar ou se escolher entrar com o Google.</p>
+</div>
+<div>
+<h3>Por que entrar com o Google</h3>
+<p>É opcional. Serve para ver as mesmas entregas e o mesmo combustível em mais de um celular. O histórico fica numa pasta do CorrerIA, no seu próprio Google Drive. O app não acessa seus outros arquivos nem seus e-mails.</p>
+</div>
+</div>
+<p><a class="seta" href="privacidade.html">Ler a Política de Privacidade</a></p>
+</section>
+
+<section class="largura instalar" id="instalar">
+<h2>Como instalar</h2>
+<ol class="passo-a-passo">
+<li><h3>Baixe no celular</h3><p>Toque em Baixar para Android e abra o arquivo <b>correria.apk</b>.</p></li>
+<li><h3>Leia os avisos do Android</h3><p>O app ainda não está na Play Store, por isso o celular pede sua confirmação para instalar.</p></li>
+<li><h3>Ligue a leitura</h3><p>Abra o CorrerIA e toque em Ligar em Acessibilidade. Sem isso, a janelinha não aparece e as entregas não são salvas.</p></li>
+</ol>
+<div class="aviso">
+<h3>O Play Protect pode alertar ou bloquear</h3>
+<p>Isso pode acontecer com apps de fora da Play Store que pedem acessibilidade. Não desligue a proteção do celular. Baixe só por este site e, se ficar em dúvida, não instale e <a href="mailto:correria.app.br@gmail.com">fale com a gente</a>.</p>
+</div>
+</section>
+
+<section class="largura duvidas" id="duvidas">
+<h2>Dúvidas comuns</h2>
+<div>
+<details><summary>É do iFood?</summary><p>Não. O CorrerIA é um projeto independente, sem ligação com o iFood nem com o Google.</p></details>
+<details><summary>Quanto custa?</summary><p>Hoje o app é grátis e não tem anúncios.</p></details>
+<details><summary>Ele aceita ou recusa pedidos sozinho?</summary><p>Não. Ele só lê a tela e mostra as contas. Todos os toques são seus.</p></details>
+<details><summary>Vou ganhar mais usando o app?</summary><p>Não dá para prometer. O app ajuda você a comparar ofertas, lojas e horários pelo que rendem por hora, para buscar um resultado melhor. A decisão e o resultado dependem do seu dia.</p></details>
+<details><summary>Meu uso no iFood corre algum risco?</summary><p>O CorrerIA não é aprovado pelo iFood, e não podemos garantir como a plataforma trata apps desse tipo. Leia os termos de uso dela antes de decidir.</p></details>
+<details><summary>De onde vem a espera média da loja?</summary><p>Das suas próprias coletas naquela loja. Na primeira vez em um lugar, a janelinha avisa que ainda não há histórico.</p></details>
+<details><summary>Funciona no iPhone?</summary><p>Não. O CorrerIA é só para Android 8.0 ou mais novo.</p></details>
+</div>
+</section>
+
+<section class="fecho">
+<div class="largura">
+<h2>Seu tempo vale. Comece&nbsp;a&nbsp;medir.</h2>
+<a class="botao" href="https://github.com/correria-app-br/correria/releases/latest/download/correria.apk">Baixar para Android</a>
+<p class="ficha">Está no computador? Mande o link desta página para o seu celular.</p>
+</div>
+</section>
+</main>
+
+<footer class="rodape">
+<div class="largura">
+<p><b>CorrerIA</b><br>O app que ajuda quem é do corre.</p>
+<p><a href="privacidade.html">Política de Privacidade</a><br><a href="mailto:correria.app.br@gmail.com">correria.app.br@gmail.com</a></p>
+<p>Projeto independente, sem ligação com o iFood nem com o Google. As marcas citadas são de seus donos.</p>
+</div>
+</footer>
+</body>
+</html>
